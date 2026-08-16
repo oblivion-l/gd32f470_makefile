@@ -1,0 +1,58 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GD32F470 Attach - no reset",
+      "type": "cortex-debug",
+      "request": "attach",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/app.elf",
+      "servertype": "openocd",
+      "serverpath": "D:/openocd/bin/openocd.exe",
+      "searchDir": [
+        "D:/openocd/openocd/scripts"
+      ],
+      "gdbPath": "arm-none-eabi-gdb",
+      "device": "GD32F470",
+      "interface": "swd",
+      "showDevDebugOutput": "raw",
+      "configFiles": [
+        "interface/cmsis-dap.cfg",
+        "openocd/gd32f470_swd.cfg"
+      ],
+      "openOCDLaunchCommands": [
+        "adapter speed 1000"
+      ],
+      "svdFile": "${workspaceFolder}/GD32F4xx.svd"
+    },
+    {
+      "name": "GD32F470 Launch - soft reset",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/app.elf",
+      "servertype": "openocd",
+      "serverpath": "D:/openocd/bin/openocd.exe",
+      "searchDir": [
+        "D:/openocd/openocd/scripts"
+      ],
+      "gdbPath": "arm-none-eabi-gdb",
+      "device": "GD32F470",
+      "interface": "swd",
+      "showDevDebugOutput": "raw",
+      "configFiles": [
+        "interface/cmsis-dap.cfg",
+        "openocd/gd32f470_swd.cfg"
+      ],
+      "openOCDLaunchCommands": [
+        "adapter speed 1000"
+      ],
+      "runToEntryPoint": "main",
+      "postStartSessionCommands": [
+        "monitor cortex_m reset_config vectreset",
+        "monitor reset halt"
+      ],
+      "svdFile": "${workspaceFolder}/GD32F4xx.svd"
+    }
+  ]
+}

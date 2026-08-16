@@ -1,0 +1,12 @@
+# build output
+build/
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.o
+*.d
+
+# IDE / editor
+.vscode/*.log
